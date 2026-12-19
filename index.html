@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANTA — Sound in Motion</title>
+  <meta name="description" content="Halo One by VANTA — a spatial audio instrument engineered for motion. Adaptive ANC, 48-hour battery, 360° sound field." />
+  <meta name="theme-color" content="#07090a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c6ff3a' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23c6ff3a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.preloader{display:none!important}</style></noscript>
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__row preloader__row--top">
+      <span>VANTA</span>
+      <span>Halo One — 2026</span>
+    </div>
+    <div class="preloader__center">
+      <span class="preloader__word">VANTA</span>
+    </div>
+    <div class="preloader__row preloader__row--bottom">
+      <span class="preloader__status">Tuning the field</span>
+      <span class="preloader__count" id="preloaderCount">00</span>
+    </div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+  </div>
+
+  <!-- Film grain / noise -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span>VIEW</span></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="VANTA home">
+      <span class="nav__mark" aria-hidden="true"></span>
+      VANTA
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#manifesto" data-cursor="link">Manifesto</a>
+      <a href="#film" data-cursor="link">Film</a>
+      <a href="#sound" data-cursor="link">Sound</a>
+      <a href="#craft" data-cursor="link">Craft</a>
+      <a href="#reserve" data-cursor="link">Reserve</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__badge">Pre-order open</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Toggle sound" data-cursor="hover">
+        <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-toggle__label" id="soundLabel">Sound On</span>
+      </button>
+      <a href="#reserve" class="btn btn--pill magnetic" data-cursor="hover">
+        <span class="magnetic__inner">Reserve yours</span>
+      </a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#manifesto"><span>01</span> Manifesto</a>
+      <a href="#film"><span>02</span> Film</a>
+      <a href="#sound"><span>03</span> Sound</a>
+      <a href="#craft"><span>04</span> Craft</a>
+      <a href="#reserve"><span>05</span> Reserve</a>
+    </nav>
+    <div class="menu__foot">
+      <span>Halo One — Spatial Audio</span>
+      <a href="#reserve">Reserve — $349</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__fallback" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__eyebrow" data-hero-fade>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Halo One · Spatial Audio Instrument</span>
+          <span class="hero__eyebrow-sep" aria-hidden="true"></span>
+          <span>MMXXVI</span>
+        </div>
+
+        <h1 class="hero__title" id="heroTitle" aria-label="Sound in motion">
+          <span class="hero__line"><span class="split" data-split data-delay="20">Sound</span></span>
+          <span class="hero__line hero__line--two">
+            <em class="hero__in" aria-hidden="true">in</em>
+            <span class="split" data-split data-delay="34">Motion</span>
+          </span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lede" data-hero-fade>
+            A spatial audio instrument that moves the way you do — adaptive acoustics,
+            a 360° field that stays put, and 48 hours of everything you love.
+          </p>
+          <div class="hero__actions" data-hero-fade>
+            <a href="#reserve" class="btn btn--solid magnetic" data-cursor="hover">
+              <span class="magnetic__inner">Reserve Halo One <span aria-hidden="true">↗</span></span>
+            </a>
+            <a href="#sound" class="btn btn--ghost" data-cursor="hover">
+              <span class="btn__play" aria-hidden="true"></span>
+              <span>Hear the field</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__meta" data-hero-fade>
+          <span class="hero__scroll"><i aria-hidden="true"></i> Scroll to explore</span>
+          <span class="hero__price">From $349 · Ships Spring 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__inner">
+        <div class="marquee__group">
+          <span>Spatial Audio</span><i>✦</i>
+          <span>Adaptive ANC</span><i>✦</i>
+          <span>48h Battery</span><i>✦</i>
+          <span>Titanium Arc</span><i>✦</i>
+          <span>360° Field</span><i>✦</i>
+          <span>12ms Latency</span><i>✦</i>
+        </div>
+        <div class="marquee__group">
+          <span>Spatial Audio</span><i>✦</i>
+          <span>Adaptive ANC</span><i>✦</i>
+          <span>48h Battery</span><i>✦</i>
+          <span>Titanium Arc</span><i>✦</i>
+          <span>360° Field</span><i>✦</i>
+          <span>12ms Latency</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto">
+      <div class="wrap">
+        <div class="section-label" data-reveal>
+          <span class="section-label__num">01</span>
+          <span class="section-label__line" aria-hidden="true"></span>
+          <span>Manifesto</span>
+        </div>
+
+        <p class="manifesto__text" id="manifestoText">
+          Most headphones fill your ears. Halo One builds a room around you —
+          one that turns with your head, breathes with your movement, and
+          disappears the moment the music starts.
+        </p>
+
+        <div class="manifesto__side">
+          <p class="manifesto__note" data-reveal>
+            Engineered in Copenhagen. Tuned in Tokyo. Built for the space
+            between where you are and where you're going.
+          </p>
+          <div class="manifesto__tags" data-reveal>
+            <span>Engineered for motion</span>
+            <span>Repairable by design</span>
+            <span>Carbon-neutral shipping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM / WAN 2.2 MOTION STUDY -->
+    <section class="film" id="film" aria-label="Halo One film — a motion study in light and sound">
+      <div class="film__sticky">
+        <div class="film__media" aria-hidden="true">
+          <video class="film__video" id="filmVideo" muted loop playsinline preload="metadata" poster="assets/video/film-01-poster.jpg" tabindex="-1">
+            <source src="assets/video/film-01.mp4" type="video/mp4" />
+          </video>
+          <div class="film__scrim film__scrim--top"></div>
+          <div class="film__scrim film__scrim--bottom"></div>
+          <div class="film__frame">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="wrap film__inner">
+          <div class="film__top">
+            <div class="section-label section-label--film" data-reveal>
+              <span class="section-label__num">02</span>
+              <span class="section-label__line" aria-hidden="true"></span>
+              <span>Film — Motion Study</span>
+            </div>
+
+            <button class="film__toggle" id="filmToggle" type="button" aria-pressed="true" aria-label="Pause film" data-cursor="hover" data-reveal>
+              <span class="film__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+              <span class="film__toggle-label" id="filmToggleLabel">Pause film</span>
+            </button>
+          </div>
+
+          <div class="film__copy">
+            <p class="film__kicker" data-reveal>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Halo One — Film 01
+            </p>
+            <h2 class="film__title">
+              <span class="film__title-row" data-reveal>Light,</span>
+              <span class="film__title-row film__title-row--em" data-reveal><em>turned into</em></span>
+              <span class="film__title-row" data-reveal>sound.</span>
+            </h2>
+          </div>
+
+          <div class="film__foot" data-reveal>
+            <p class="film__note">
+              Every frame generated locally on Wan 2.2 — five billion parameters,
+              one RTX 4060, graded to the Halo One palette.
+            </p>
+
+            <div class="film__timeline" aria-hidden="true">
+              <span class="film__time" id="filmTime">00:00</span>
+              <span class="film__track"><span id="filmProgress"></span></span>
+              <span class="film__time film__time--total" id="filmDuration">00:05</span>
+            </div>
+
+            <dl class="film__meta">
+              <div><dt>Format</dt><dd>1280 × 704</dd></div>
+              <div><dt>Frame rate</dt><dd>24 fps</dd></div>
+              <div><dt>Model</dt><dd>Wan 2.2 TI2V-5B</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUND / PARTICLE FIELD -->
+    <section class="sound" id="sound">
+      <div class="wrap sound__grid">
+        <div class="sound__visual" data-reveal>
+          <div class="orb-stage" id="orbStage" data-cursor="view">
+            <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+            <div class="orb-stage__hud orb-stage__hud--tl"><span>Field</span><b>360°</b></div>
+            <div class="orb-stage__hud orb-stage__hud--tr"><span>Latency</span><b>12 ms</b></div>
+            <div class="orb-stage__hud orb-stage__hud--bl"><span>Channels</span><b>7.1.4</b></div>
+            <div class="orb-stage__hud orb-stage__hud--br"><span>Driver</span><b>40 mm</b></div>
+            <div class="orb-stage__caption">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Live spatial simulation — move your cursor
+            </div>
+          </div>
+        </div>
+
+        <div class="sound__copy">
+          <div class="section-label" data-reveal>
+            <span class="section-label__num">03</span>
+            <span class="section-label__line" aria-hidden="true"></span>
+            <span>Sound</span>
+          </div>
+          <h2 class="section-title" data-reveal>
+            A field of sound that <em>follows you.</em>
+          </h2>
+          <p class="sound__lede" data-reveal>
+            Three systems working as one. Halo One reads the room, renders the
+            stage, and adapts its fit — thousands of times a second.
+          </p>
+
+          <ul class="features" id="features">
+            <li class="feature" data-reveal>
+              <span class="feature__num">01</span>
+              <div class="feature__body">
+                <h3>Adaptive ANC</h3>
+                <p>Six microphones read the room 48,000 times a second and cancel it before you notice.</p>
+              </div>
+              <span class="feature__arrow" aria-hidden="true">↗</span>
+            </li>
+            <li class="feature" data-reveal>
+              <span class="feature__num">02</span>
+              <div class="feature__body">
+                <h3>Spatial Engine</h3>
+                <p>A 360° stage rendered in real time — anchored to your device, not your head.</p>
+              </div>
+              <span class="feature__arrow" aria-hidden="true">↗</span>
+            </li>
+            <li class="feature" data-reveal>
+              <span class="feature__num">03</span>
+              <div class="feature__body">
+                <h3>Motion Fit</h3>
+                <p>A titanium arc that adjusts its clamp to every run, ride, and last train home.</p>
+              </div>
+              <span class="feature__arrow" aria-hidden="true">↗</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFT / HORIZONTAL SCROLL -->
+    <section class="hscroll" id="craft">
+      <div class="hscroll__sticky">
+        <div class="hscroll__head">
+          <div class="section-label">
+            <span class="section-label__num">04</span>
+            <span class="section-label__line" aria-hidden="true"></span>
+            <span>Craft</span>
+          </div>
+          <span class="hscroll__hint"><i aria-hidden="true"></i> Keep scrolling</span>
+        </div>
+
+        <div class="hscroll__track" id="hscrollTrack">
+
+          <article class="slide slide--one">
+            <div class="slide__info">
+              <span class="slide__index">01 / 03</span>
+              <h3 class="slide__title">Neural<br /><em>Engine</em></h3>
+              <p>Six microphones. One silicon nerve centre. It separates your voice from the world 48,000 times a second, so calls sound like you're standing still.</p>
+              <ul class="slide__specs">
+                <li><span>Sample rate</span><b>48 kHz</b></li>
+                <li><span>Beamformers</span><b>6 mics</b></li>
+              </ul>
+            </div>
+            <div class="slide__art slide__art--neural" aria-hidden="true">
+              <div class="radar">
+                <span class="radar__ring"></span>
+                <span class="radar__ring"></span>
+                <span class="radar__ring"></span>
+                <span class="radar__sweep"></span>
+                <span class="radar__core"></span>
+              </div>
+              <span class="art-tag art-tag--a">Beam 01 · Locked</span>
+              <span class="art-tag art-tag--b">-42 dB ambient</span>
+            </div>
+          </article>
+
+          <article class="slide slide--two">
+            <div class="slide__info">
+              <span class="slide__index">02 / 03</span>
+              <h3 class="slide__title">Titanium<br /><em>Arc</em></h3>
+              <p>The lightest full-metal headband we've ever built. Grade-5 titanium, brushed by hand, tuned to flex and recover 1,200 times a minute.</p>
+              <ul class="slide__specs">
+                <li><span>Weight</span><b>38 g</b></li>
+                <li><span>Memory cycles</span><b>10M+</b></li>
+              </ul>
+            </div>
+            <div class="slide__art slide__art--titanium" aria-hidden="true">
+              <div class="torus">
+                <span class="torus__shine"></span>
+              </div>
+              <span class="art-tag art-tag--a">Grade-5 Ti</span>
+              <span class="art-tag art-tag--b">38 grams</span>
+            </div>
+          </article>
+
+          <article class="slide slide--three">
+            <div class="slide__info">
+              <span class="slide__index">03 / 03</span>
+              <h3 class="slide__title">Zero-G<br /><em>Fit</em></h3>
+              <p>Memory foam wrapped in cooling knit, shaped by 4,000 ear scans. It floats on your head — through marathons, red-eyes, and encore after encore.</p>
+              <ul class="slide__specs">
+                <li><span>Battery</span><b>48 hours</b></li>
+                <li><span>Ingress</span><b>IPX6</b></li>
+              </ul>
+            </div>
+            <div class="slide__art slide__art--zero" aria-hidden="true">
+              <div class="blob"></div>
+              <div class="zero-badge zero-badge--a"><b>48h</b><span>Battery</span></div>
+              <div class="zero-badge zero-badge--b"><b>38g</b><span>Weight</span></div>
+              <div class="zero-badge zero-badge--c"><b>IPX6</b><span>Weather</span></div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="hscroll__progress"><span id="hscrollProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <section class="stats" aria-label="Halo One by the numbers">
+      <div class="stats__inner">
+        <div class="stat" data-reveal>
+          <span class="stat__value"><b class="counter" data-target="48" data-suffix="h">0h</b></span>
+          <span class="stat__label">Battery, ANC on</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value"><b class="counter" data-target="12" data-suffix="ms">0ms</b></span>
+          <span class="stat__label">Spatial latency</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value"><b class="counter" data-target="360" data-suffix="°">0°</b></span>
+          <span class="stat__label">Sound field</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value"><b class="counter" data-target="6" data-suffix="">0</b></span>
+          <span class="stat__label">Beamforming mics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVE -->
+    <section class="reserve" id="reserve">
+      <div class="wrap">
+        <div class="section-label" data-reveal>
+          <span class="section-label__num">05</span>
+          <span class="section-label__line" aria-hidden="true"></span>
+          <span>Reserve</span>
+        </div>
+
+        <h2 class="reserve__title" data-reveal>
+          <span class="reserve__line">Feel every</span>
+          <span class="reserve__line reserve__line--outline">frequency.</span>
+        </h2>
+
+        <div class="reserve__bottom">
+          <div class="reserve__copy" data-reveal>
+            <p>Halo One ships in Spring 2026 in two finishes: Basalt and Bone.
+            Reserve now with $0 down — you'll only pay when your pair is built.</p>
+            <div class="reserve__perks">
+              <span>✓ Fully refundable</span>
+              <span>✓ Free worldwide shipping</span>
+              <span>✓ 30-night home trial</span>
+            </div>
+          </div>
+
+          <form class="form" id="reserveForm" novalidate data-reveal>
+            <label class="sr-only" for="email">Email address</label>
+            <div class="form__row">
+              <input class="form__input" id="email" name="email" type="email" placeholder="you@somewhere.com" autocomplete="email" required />
+              <button class="btn btn--solid form__submit magnetic" type="submit" data-cursor="hover">
+                <span class="magnetic__inner">Reserve <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+            <p class="form__note" id="formNote">No spam. One email when your build slot opens.</p>
+          </form>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="wrap footer__inner">
+          <span class="footer__brand">VANTA<sup>®</sup></span>
+          <span class="footer__copy">© 2026 VANTA Audio Lab. Sound in motion.</span>
+          <div class="footer__links">
+            <a href="#top">Back to top ↑</a>
+            <a href="#manifesto">Manifesto</a>
+            <a href="#sound">Sound</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
