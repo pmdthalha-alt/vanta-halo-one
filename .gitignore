@@ -13,6 +13,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# Video render scratch
+assets/video/_frames/
+
 # Logs / temp
 *.log
 pip-comfy.log
@@ -21,3 +24,5 @@ pip-comfy.log
 __pycache__/
 *.pyc
 .cache/
+
+.vercel
